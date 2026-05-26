@@ -1,0 +1,394 @@
+{
+  "entries": [
+    {
+      "id": 1,
+      "name": "Mentaiko",
+      "alt": "明太子",
+      "tag": "jp",
+      "tagLabel": "Japonés",
+      "emoji": "🐟",
+      "origin": "Japón / Corea",
+      "description": "Huevas de pollock del Atlántico curadas con sal y togarashi (chile). Textura cremosa, sabor intenso y umami, con un picante sutil que persiste. Es uno de los ingredientes más codiciados de la cocina japonesa moderna y un clásico absoluto de Fukuoka.",
+      "recipe": {
+        "intro": "Lo más práctico: mentaiko cremoso para usar como salsa de pasta.",
+        "ingredients": [
+          "100 g mentaiko o tarako",
+          "60 g manteca blanda",
+          "100 ml crema de leche",
+          "1 cda. salsa de soja",
+          "spaghetti cocido",
+          "ciboulette"
+        ],
+        "steps": [
+          "Sacá las huevas del saco pasando un cuchillo por el centro y raspando con la hoja.",
+          "En una sartén fría mezclá las huevas con la manteca blanda y la soja hasta unir.",
+          "Fuera del fuego, mezclá con la crema. No calentar: el calor cocina las huevas.",
+          "Incorporá la pasta caliente directamente. El calor de la pasta emulsiona la salsa.",
+          "Servir con ciboulette y más huevas encima."
+        ],
+        "tip": "La clave es no cocinar la salsa. El calor residual de la pasta es suficiente."
+      },
+      "types": {
+        "intro": "Existen versiones principales según el nivel de picante y condimentado.",
+        "list": [
+          { "name": "Tarako", "desc": "Huevas sin condimentar. Sabor suave y marino. Color rosado pálido." },
+          { "name": "Karashi Mentaiko", "desc": "La versión más picante. Curada con togarashi rojo intenso. Clásico de Fukuoka." },
+          { "name": "Mentaiko suave", "desc": "Curada con togarashi moderado. El punto medio. La más versátil para cocina." }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "Yaki Onigiri",
+      "alt": "焼きおにぎり",
+      "tag": "jp",
+      "tagLabel": "Japonés",
+      "emoji": "🍙",
+      "origin": "Japón",
+      "description": "Onigiri (bolas de arroz compactadas) cocinadas sobre parrilla o sartén de hierro hasta lograr una corteza dorada y crujiente. El contraste entre el exterior caramelizado con salsa de soja y el interior de arroz pegajoso y suave es uno de los placeres más simples de la cocina japonesa. Técnica clásica de izakayas.",
+      "recipe": {
+        "intro": "Técnica básica con salsa de soja — la versión más clásica del yaki onigiri.",
+        "ingredients": [
+          "2 tazas arroz japonés cocido caliente",
+          "2 cdas. salsa de soja",
+          "1 cda. aceite de sésamo tostado",
+          "sal al gusto",
+          "film transparente"
+        ],
+        "steps": [
+          "Con las manos húmedas y un poco de sal, formá triángulos compactos de arroz.",
+          "Dejá reposar 10 minutos a temperatura ambiente para que la superficie se seque levemente.",
+          "En una sartén de hierro o antiadherente sin aceite, tostar a fuego medio hasta dorar (3-4 min cada lado).",
+          "Pintá con salsa de soja mezclada con aceite de sésamo. Dejá que caramelice 1 minuto.",
+          "Dar vuelta y repetir del otro lado. Servir de inmediato."
+        ],
+        "tip": "El arroz tiene que estar caliente al moldearse y frío al asar. Preparalos con anticipación y guardalos a temperatura ambiente."
+      },
+      "types": {
+        "intro": "Se distinguen principalmente por el relleno o el glaseado exterior.",
+        "list": [
+          { "name": "Shoyu", "desc": "Pintado con salsa de soja pura o tamari. El más clásico. Corteza oscura y brillante." },
+          { "name": "Miso", "desc": "Glaseado con pasta de miso mezclada con mirin y azúcar. Sabor profundo y dulce-salado." },
+          { "name": "Tarako", "desc": "Con huevas de pollock en el centro. Al calentarse, las huevas se cocinan levemente." },
+          { "name": "Okaka", "desc": "Relleno de katsuobushi (copos de bonito) con soja. El relleno más tradicional y umami." }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "Miso con soplete",
+      "alt": "田楽味噌",
+      "tag": "jp",
+      "tagLabel": "Japonés",
+      "emoji": "🔥",
+      "origin": "Japón",
+      "description": "Técnica de caramelización del miso usando soplete de cocina para crear una capa externa quemada y crujiente que contrasta con la pasta suave interior. Base del dengaku — pero aplicable a tofu, berenjenas, pescado y vegetales. El calor intenso del soplete genera reacciones de Maillard únicas que el horno no puede replicar.",
+      "recipe": {
+        "intro": "Dengaku clásico: pasta de miso glaseada y caramelizada con soplete.",
+        "ingredients": [
+          "200 g pasta de miso blanco (shiro)",
+          "2 cdas. mirin",
+          "2 cdas. sake",
+          "1 cda. azúcar",
+          "tofu firme o berenjenas",
+          "yemas de huevo (opcional, para mayor brillo)"
+        ],
+        "steps": [
+          "Mezclar miso, mirin, sake y azúcar en una sartén pequeña a fuego bajo, revolviendo hasta integrar (2-3 min). No hervir.",
+          "Retirar del fuego y dejar enfriar a temperatura ambiente. Puede guardarse en heladera hasta 2 semanas.",
+          "Cortar el tofu o berenjena en rodajas de 2 cm. Secar muy bien con papel absorbente.",
+          "Extender una capa generosa de la pasta de miso sobre la superficie.",
+          "Aplicar soplete a 5-8 cm de distancia con movimientos circulares hasta que aparezcan manchas oscuras y la superficie burbujee."
+        ],
+        "tip": "El miso quemado no es un error — es el objetivo. Esas manchas negras son donde está el sabor."
+      },
+      "types": {
+        "intro": "El tipo de miso define completamente el perfil de sabor del dengaku.",
+        "list": [
+          { "name": "Shiro (Blanco)", "desc": "Fermentado corto, bajo en sal, dulce. Ideal para tofu y vegetales delicados. Color crema." },
+          { "name": "Aka (Rojo)", "desc": "Fermentado largo, salado y robusto. Mejor en carnes, berenjena y pescados grasos. Color oscuro." },
+          { "name": "Awase (Mezcla)", "desc": "Combinación de shiro y aka. El equilibrio perfecto para uso general en dengaku." }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "Asari Udon",
+      "alt": "あさりうどん",
+      "tag": "jp",
+      "tagLabel": "Japonés",
+      "emoji": "🍜",
+      "origin": "Japón",
+      "description": "Udon — fideos de trigo gruesos y elásticos — cocidos en caldo aromático con almejas pequeñas (asari). Las almejas aportan un umami marino intenso al caldo, que queda con ese sabor profundo del mar sin resultar pesado. Plato clásico de las costas japonesas, especialmente popular en primavera cuando las asari están en su punto.",
+      "recipe": {
+        "intro": "Asari udon en caldo dashi de almejas — la versión más honesta del mar.",
+        "ingredients": [
+          "300 g almejas asari",
+          "2 porciones udon fresco o precocido",
+          "500 ml dashi",
+          "2 cdas. salsa de soja clara (usukuchi)",
+          "1 cda. mirin",
+          "sal al gusto",
+          "ciboulette o mitsuba",
+          "shichimi togarashi"
+        ],
+        "steps": [
+          "Purgá las almejas en agua salada (30 g sal / 1 L agua) durante 1 hora en oscuridad. Enjuagar bien.",
+          "En una olla, calentar el dashi a fuego medio. Agregar soja y mirin. Probar y ajustar la sal.",
+          "Agregar las almejas. Tapar y cocinar hasta que todas estén abiertas (3-4 min). Descartar las que no abran.",
+          "Cocinar el udon en agua hirviendo separada según las instrucciones del paquete. Escurrir bien.",
+          "Servir el udon en un bowl hondo, verter el caldo con las almejas encima. Decorar con ciboulette y shichimi."
+        ],
+        "tip": "No cocinar de más las almejas. En el momento que se abren, el caldo ya tiene todo el sabor que necesita."
+      },
+      "types": {
+        "intro": "El mundo del udon se organiza principalmente por cómo se sirve y qué acompaña al caldo.",
+        "list": [
+          { "name": "Kake Udon", "desc": "La versión más simple. Fideos en caldo dashi liviano con soja y mirin. Sin distracciones." },
+          { "name": "Kitsune Udon", "desc": "Con aburaage (tofu frito dulce) encima. El sabor dulce-salado del tofu transforma el caldo." },
+          { "name": "Tempura Udon", "desc": "Coronado con tempura crujiente que se ablanda gradualmente en el caldo caliente." },
+          { "name": "Yaki Udon", "desc": "Salteado en sartén, sin caldo. Con verduras y proteína. Técnicamente diferente del udon en sopa." }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "Tetsunabe Gyoza",
+      "alt": "鉄鍋餃子",
+      "tag": "jp",
+      "tagLabel": "Japonés",
+      "emoji": "🥟",
+      "origin": "Japón / China",
+      "description": "Gyoza (empanaditas japonesas) cocinadas con la técnica del hierro fundido: sellado en aceite, luego vapor con agua y finalmente secado para crear una base crujiente y uniforme. La tetsunabe (sartén de hierro fundido) distribuye el calor de manera homogénea, creando una costra inferior perfecta mientras el vapor cocina el interior y el pliegue superior.",
+      "recipe": {
+        "intro": "Técnica de hierro fundido para gyoza con base crujiente perfecta.",
+        "ingredients": [
+          "200 g carne de cerdo picada",
+          "1 taza repollo chino picado muy fino",
+          "2 dientes ajo rallado",
+          "1 cda. jengibre fresco rallado",
+          "2 cdas. salsa de soja",
+          "1 cda. aceite de sésamo tostado",
+          "20 tapas de gyoza",
+          "aceite vegetal",
+          "½ taza agua caliente"
+        ],
+        "steps": [
+          "Mezclar el cerdo con el repollo bien escurrido, ajo, jengibre, soja y sésamo. Refrigerar 30 minutos.",
+          "Colocar una cucharada colmada de relleno en el centro de cada tapa. Plegar y sellar con pliegues pequeños y firmes.",
+          "Calentar la sartén de hierro a fuego alto. Agregar aceite y disponer las gyozas formando una flor, lado liso abajo.",
+          "Cocinar hasta dorar la base (2-3 min). Agregar el agua caliente y tapar de inmediato — cuidado con el vapor.",
+          "Cocinar al vapor hasta que el agua se evapore por completo. Destapar y secar hasta recuperar el crujiente. Servir invertidas."
+        ],
+        "tip": "El secreto está en el último paso: una vez que el agua se evapora, el sonido cambia de borboteo a chisporroteo. Ese es el momento exacto de retirar la tapa."
+      },
+      "types": {
+        "intro": "Las gyoza japonesas se distinguen principalmente por su método de cocción.",
+        "list": [
+          { "name": "Yaki-gyoza", "desc": "La versión más popular. Selladas y vaporadas en sartén. Base crujiente, parte superior suave." },
+          { "name": "Sui-gyoza", "desc": "Hervidas directamente en agua o caldo. Textura completamente suave, sin crocante. Similar a las jiaozi chinas." },
+          { "name": "Age-gyoza", "desc": "Fritas en aceite abundante. Crujientes por todos lados. Ideales como aperitivo." },
+          { "name": "Mushi-gyoza", "desc": "Cocinadas al vapor puro, sin aceite. Muy suaves, similares a los dim sum cantoneses." }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "name": "Yaki Ramen",
+      "alt": "焼きラーメン",
+      "tag": "jp",
+      "tagLabel": "Japonés",
+      "emoji": "🍝",
+      "origin": "Japón",
+      "description": "Versión salteada del ramen, donde los fideos se cocinan directamente en sartén o wok en lugar de servirse en sopa. El proceso de saltear los fideos los carameliza y les da un sabor tostado que la versión en caldo no puede lograr. Técnica nacida en los puestos callejeros de Hakata (Fukuoka) como forma de usar el excedente de fideos de tonkotsu.",
+      "recipe": {
+        "intro": "Yaki ramen salteado en wok — técnica de yakisoba aplicada al ramen.",
+        "ingredients": [
+          "2 porciones fideos ramen frescos o secos",
+          "150 g cerdo o pollo en tiras finas",
+          "1 taza repollo en juliana",
+          "1 zanahoria en juliana",
+          "2 cebollas de verdeo",
+          "3 cdas. salsa de soja",
+          "1 cda. mirin",
+          "1 cda. aceite de sésamo tostado",
+          "aceite vegetal neutro",
+          "nori, aonori o shichimi para terminar"
+        ],
+        "steps": [
+          "Cocinar los fideos al 80% (al dente). Escurrir y mezclar con un poco de aceite para que no se peguen entre sí.",
+          "En wok muy caliente a fuego máximo, saltear la proteína hasta dorar por todos lados. Reservar.",
+          "En el mismo wok sin limpiar, saltear las verduras 2 minutos a fuego máximo.",
+          "Agregar los fideos y saltear aplastando contra el wok para que tomen color y se caramelicen.",
+          "Agregar soja, mirin y sésamo. Revolver enérgicamente. Incorporar la proteína reservada. Terminar con cebollas de verdeo."
+        ],
+        "tip": "El secreto es el wok muy caliente y no moverlo demasiado — hay que dejar que los fideos se adhieran y caramelicen antes de revolver."
+      },
+      "types": {
+        "intro": "Los estilos de ramen se definen por la base del caldo — cada uno tiene carácter propio.",
+        "list": [
+          { "name": "Shoyu", "desc": "Base de caldo de pollo con salsa de soja. El estilo más antiguo y extendido de Japón. Color ambarino, sabor equilibrado." },
+          { "name": "Shio", "desc": "Caldo con sal marina, el más liviano y delicado. Transparente. Típico de Hokkaido, especialmente Hakodate." },
+          { "name": "Miso", "desc": "Caldo enriquecido con pasta de miso. Cremoso y profundo. Nació en Sapporo en los años 60." },
+          { "name": "Tonkotsu", "desc": "Caldo blanco cremoso de huesos de cerdo cocinados 12+ horas. Originario de Hakata (Fukuoka). El más intenso." },
+          { "name": "Tsukemen", "desc": "Fideos para mojar: servidos fríos o tibios aparte, con caldo concentrado para sumergir bocado a bocado." },
+          { "name": "Yaki Ramen", "desc": "La versión salteada en sartén, sin caldo. El estilo de esta entrada." }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "Togarashi",
+      "alt": "唐辛子",
+      "tag": "jp",
+      "tagLabel": "Japonés",
+      "emoji": "🌶️",
+      "origin": "Japón",
+      "description": "Mezcla de chiles y especias japonesa. El nombre significa simplemente \"chile\" pero en la práctica refiere a las mezclas complejas usadas como condimento de mesa. Es el equivalente japonés del chile en polvo occidental, pero con una complejidad aromática completamente diferente, incorporando elementos cítricos, marinos (alga nori) y aromáticos (sésamo, amapola, cáscara de cítricos).",
+      "recipe": {
+        "intro": "Shichimi togarashi casero — la mezcla auténtica de las siete especias.",
+        "ingredients": [
+          "3 cdas. chile rojo seco en copos (hojilla)",
+          "1 cda. cáscara de naranja seca molida",
+          "1 cda. sésamo blanco tostado",
+          "1 cda. sésamo negro",
+          "1 cda. nori rallado fino o en polvo",
+          "1 cdita. cáscara de mandarina seca",
+          "½ cdita. pimienta de Sichuan molida gruesa",
+          "½ cdita. jengibre seco en polvo"
+        ],
+        "steps": [
+          "Tostar ligeramente el chile en copos en sartén seca a fuego bajo, 1 minuto apenas. Reservar.",
+          "Tostar el sésamo blanco por separado hasta que largue aroma. No quemar.",
+          "Mezclar todos los ingredientes en un mortero. Moler levemente — no debe quedar polvo fino, sino textura gruesa y heterogénea.",
+          "Probar y ajustar: más nori para profundidad marina, más cáscara para frescura cítrica.",
+          "Guardar en frasco hermético. Mejora notablemente a los 3-4 días de descanso."
+        ],
+        "tip": "La cáscara de naranja es el ingrediente secreto — sin ella pierde la dimensión cítrica que lo distingue de cualquier chile en polvo occidental."
+      },
+      "types": {
+        "intro": "Las variaciones del togarashi van desde lo más simple y puro hasta lo más complejo y aromático.",
+        "list": [
+          { "name": "Ichimi Togarashi", "desc": "Chile rojo puro en polvo fino. Simple y concentrado. Solo picante, sin complejidad aromática. Para cuando se quiere calor directo." },
+          { "name": "Shichimi Togarashi", "desc": "La mezcla de siete especias. Complejo, aromático, picante moderado. El estándar en restaurantes japoneses para udon, ramen y gyoza." },
+          { "name": "Yuzu Kosho", "desc": "Pasta de chile verde o rojo fermentado con cáscara de yuzu y sal marina. Picante, cítrico e intenso. No es polvo sino pasta. Usa con cuentagotas." }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "name": "Garum",
+      "alt": "魚醤",
+      "tag": "umami",
+      "tagLabel": "Umami",
+      "emoji": "🏺",
+      "origin": "Roma / Global",
+      "description": "Salsa fermentada de origen romano reinterpretada por la gastronomía contemporánea, especialmente por el Noma de Copenhague. Se produce mediante autólisis enzimática: las enzimas propias del ingrediente base descomponen las proteínas en aminoácidos libres, generando glutamato libre — el compuesto del umami puro. El resultado es un líquido oscuro e intensamente sabroso que actúa como potenciador de umami universal.",
+      "recipe": {
+        "intro": "Garum de pescado básico — método Noma adaptado para casa.",
+        "ingredients": [
+          "1 kg pescado fresco (anchoas, sardinas o caballa con vísceras)",
+          "200 g sal kosher (20% del peso del pescado)",
+          "100-200 g koji de arroz o cebada (opcional, 10-20%)",
+          "frasco de vidrio hermético de boca ancha"
+        ],
+        "steps": [
+          "No limpiar el pescado: las vísceras son esenciales para la fermentación enzimática. Solo retirar escamas si molestan.",
+          "Mezclar el pescado troceado con la sal y el koji en un bowl grande. La sal debe cubrir todo de manera uniforme.",
+          "Transferir al frasco, compactar para eliminar burbujas de aire y sellar herméticamente. Etiquetar con la fecha.",
+          "Fermentar a temperatura ambiente (18-22°C) durante 8-12 semanas, o en cámara a 60°C (método acelerado: 3-4 semanas).",
+          "Colar con muselina fina o repasador limpio. El líquido resultante es el garum. Guardar refrigerado hasta 1 año."
+        ],
+        "tip": "El koji acelera dramáticamente el proceso y agrega complejidad. Sin él funciona perfectamente, pero tarda el doble. La temperatura constante es más importante que la velocidad."
+      },
+      "types": {
+        "intro": "Cada proteína base produce un garum con perfil de umami propio y usos ideales distintos.",
+        "list": [
+          { "name": "Garum de Pescado", "desc": "El original romano. Con anchoas, sardinas o caballa. Umami marino profundo, similar al nam pla tailandés pero más complejo." },
+          { "name": "Garum de Res", "desc": "Desarrollado por el Noma. Umami intenso y oscuro. Potencia carnes, salsas y guisos de forma radical. Pocas gotas bastan." },
+          { "name": "Garum de Pollo", "desc": "Más suave y versátil que el de res. Funciona en arroces, sopas y salsas sin dominar el sabor base." },
+          { "name": "Garum de Langosta", "desc": "El más lujoso y complejo. Umami marino con nota dulce iodada. Para usar con cuentagotas en platos finos." },
+          { "name": "Garum Vegano", "desc": "Base de legumbres fermentadas con koji y sal marina. Sin características animales. El más accesible para hacer en casa." }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "name": "Moscato",
+      "alt": null,
+      "tag": "wine",
+      "tagLabel": "Vino",
+      "emoji": "🍾",
+      "origin": "Italia / Global",
+      "description": "Vino elaborado con la uva Moscato Bianco (Moscatel de Alejandría o variantes próximas). Caracterizado por su aroma floral extremadamente intenso, fragancias de durazno, damasco y flor de naranjero, dulzura natural y bajo contenido alcohólico (generalmente 5-7% ABV). Es uno de los vinos más aromáticos del planeta y tiene una historia que data de la antigua Grecia y Roma.",
+      "types": {
+        "intro": "La familia Moscato abarca desde espumantes livianos y delicados hasta vinos de postre concentrados.",
+        "list": [
+          { "name": "Moscato d'Asti DOCG", "desc": "Ligeramente espumante (frizzante), muy bajo en alcohol (5%), dulce y aromático. El más elegante de la familia. Solo en Piamonte, Italia." },
+          { "name": "Asti Spumante DOCG", "desc": "Completamente espumante (spumante), más burbujas que el d'Asti. Mismo perfil aromático pero más efervescente y festivo." },
+          { "name": "Moscato Giallo", "desc": "Uva diferente (Goldmuskateller). Vino tranquilo, color dorado intenso, más especiado y menos floral. Típico del Alto Adige." },
+          { "name": "Moscato Passito", "desc": "Elaborado con uvas pasificadas al sol. Concentrado, licoroso, con notas de fruta deshidratada, miel y azafrán." },
+          { "name": "Otras regiones", "desc": "Muscat d'Alsace (seco, Francia), Moscatel de Setúbal (Portugal), Yellow Muscat (Austria). Cada región expresa el aromático de forma distinta." }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "Mistela",
+      "alt": null,
+      "tag": "wine",
+      "tagLabel": "Vino",
+      "emoji": "🍷",
+      "origin": "España / Francia",
+      "description": "Bebida elaborada por mutage: adición de alcohol destilado (generalmente aguardiente de vino) al mosto de uva antes o durante la fermentación para detenerla. El resultado conserva el azúcar natural de la uva sin fermentar. A diferencia del vino dulce, la mistela tiene una dulzura plena y directa, con el perfume fresco de la uva sin desarrollo fermentativo. Base de muchos vermuts y aperitivos mediterráneos.",
+      "types": {
+        "intro": "La mistela varía principalmente por la variedad de uva, el color y el origen geográfico.",
+        "list": [
+          { "name": "Mistela Blanca", "desc": "De uvas blancas aromáticas (Moscatel, Pedro Ximénez). Color dorado pálido a ambarino, fragante y floral." },
+          { "name": "Mistela Rosada", "desc": "De uvas tintas con maceración corta. Color cobre o rosado. Aromas de frutos rojos frescos con nota vinosa." },
+          { "name": "Mistela Tinta", "desc": "De uvas tintas con maceración completa. Color oscuro, taninos moderados, frutas negras confitadas y especias." },
+          { "name": "Pineau des Charentes", "desc": "AOC francesa: mosto de uva de Charentes muteado con cognac. Elegante, con notas de miel, nuez y frutos secos." },
+          { "name": "Rancio", "desc": "Mistela oxidativa envejecida en barricas expuestas al calor. Notas de nuez, caramelo y fruta seca. Típica de Cataluña y Languedoc." }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "name": "Dashi",
+      "alt": "出汁",
+      "tag": "jp",
+      "tagLabel": "Japonés",
+      "emoji": "🫙",
+      "origin": "Japón",
+      "description": "Caldo base fundamental de toda la cocina japonesa. A diferencia de los caldos occidentales que se obtienen por cocción prolongada, el dashi extrae compuestos aromáticos y de umami mediante infusión breve a temperaturas controladas. Es la expresión más pura del umami sinérgico: el glutamato del kombu y el inosinato del katsuobushi activan los receptores de umami de forma multiplicada, generando un sabor que es mucho más que la suma de sus partes.",
+      "recipe": {
+        "intro": "Ichiban dashi — el primer caldo, el más delicado y aromático. La base de todo.",
+        "ingredients": [
+          "20 g kombu (alga kelp seca, preferentemente rausu o ma-kombu)",
+          "20 g katsuobushi (copos de bonito ahumado y fermentado)",
+          "1 litro agua fría filtrada"
+        ],
+        "steps": [
+          "Sumergir el kombu en el agua fría. Dejar reposar al menos 30 minutos — o toda la noche en heladera para extracción máxima.",
+          "Calentar el agua con el kombu a fuego muy bajo y lento. Retirar el kombu cuando el agua llegue a 60°C (antes de cualquier burbujeo).",
+          "Subir el fuego hasta que el agua llegue a 80°C. Apagar el fuego.",
+          "Agregar el katsuobushi de una sola vez. Sumergir suavemente con una cuchara. No revolver ni exprimir.",
+          "Dejar infusionar 3-4 minutos en silencio. Colar con muselina o repasador fino. El dashi resultante debe ser color ámbar claro."
+        ],
+        "tip": "Nunca hervir el dashi. El hervor destruye los compuestos aromáticos volátiles que lo hacen especial. La temperatura ideal de extracción es 60-80°C. El kombu blanco polvoriento (ácido glutámico cristalizado) no debe limpiarse antes de usar."
+      },
+      "types": {
+        "intro": "Cada tipo de dashi tiene su ingrediente estrella y su uso ideal en cocina japonesa.",
+        "list": [
+          { "name": "Kombu Dashi", "desc": "Solo alga kelp. Completamente vegano. Umami delicado y mineral. Para platos delicados o cocina vegetal japonesa." },
+          { "name": "Katsuobushi Dashi", "desc": "Solo bonito ahumado. Umami ahumado e intenso. Para sopas de miso robustas y platos de sabor marcado." },
+          { "name": "Awase Dashi", "desc": "La combinación clásica: kombu + katsuobushi. El efecto sinérgico multiplica el umami percibido. El estándar culinario japonés." },
+          { "name": "Niban Dashi", "desc": "Segundo caldo con los mismos ingredientes ya usados. Más oscuro y robusto que el ichiban. Para cocidos, salsas y nimono." },
+          { "name": "Niboshi Dashi", "desc": "Con sardinas secas pequeñas (niboshi). Sabor más intenso, rústico y marino. Común en cocina doméstica de Japón rural." },
+          { "name": "Shiitake Dashi", "desc": "Con hongos shiitake secos rehidratados durante 8 horas. Umami terroso y profundo. Completamente vegano y muy versátil." },
+          { "name": "Tori Dashi", "desc": "Caldo de pollo estilo japonés con kombu, menos graso que el occidental. Base de algunos ramen ligeros y platos de pollo." }
+        ]
+      }
+    }
+  ]
+}

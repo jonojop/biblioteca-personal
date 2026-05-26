@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Biblioteca">
+  <meta name="theme-color" content="#8b4513">
+  <link rel="manifest" href="manifest.json">
+  <title>Biblioteca Personal</title>
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --paper: #f5efe4;
+      --ink: #2c2416;
+      --ink-light: #5c4f3a;
+      --accent: #8b4513;
+      --accent-light: #c4773a;
+      --gold: #d4a853;
+      --gold-light: #f0d090;
+      --border: #d6c9b0;
+      --shadow: rgba(44,36,22,0.12);
+
+      --tag-jp-color: #c44a2a;
+      --tag-jp-bg: #fdf0ec;
+      --tag-wine-color: #7b2d5e;
+      --tag-wine-bg: #f8f0f5;
+      --tag-umami-color: #2d6b4a;
+      --tag-umami-bg: #edf5f0;
+
+      --header-h: 56px;
+      --nav-h: 68px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--cream);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior: none;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* ───── HEADER ───── */
+    #header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      padding-top: var(--safe-top);
+      height: calc(var(--header-h) + var(--safe-top));
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 100;
+    }
+
+    #header-title {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, calc(-50% + var(--safe-top) / 2));
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 17px;
+      font-weight: normal;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    #view-toggle {
+      display: flex;
+      gap: 4px;
+      z-index: 1;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--ink-light);
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+      padding: 5px 14px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .toggle-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    #count-pill {
+      margin-left: auto;
+      z-index: 1;
+      font-size: 12px;
+      color: var(--ink-light);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ───── VIEWS ───── */
+    .view {
+      display: none;
+      flex: 1;
+      overflow: hidden;
+    }
+    .view.active { display: flex; flex-direction: column; }
+
+    /* ───── CARTA VIEW ───── */
+    #carta-view {
+      position: relative;
+    }
+
+    #card-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px 10px;
+      overflow: hidden;
+    }
+
+    #card-stack {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+    }
+
+    .stack-page {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+    }
+
+    .stack-page-1 {
+      transform: translateY(5px) rotate(1.3deg);
+      opacity: 0.65;
+      z-index: 1;
+    }
+
+    .stack-page-2 {
+      transform: translateY(10px) rotate(-0.9deg);
+      opacity: 0.38;
+      z-index: 0;
+    }
+
+    #card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 2px 20px var(--shadow);
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    /* Card header area */
+    #card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px 0;
+    }
+
+    #entry-num {
+      font-size: 11px;
+      font-family: Arial, sans-serif;
+      color: var(--ink-light);
+      letter-spacing: 0.08em;
+    }
+
+    .entry-tag {
+      font-size: 11px;
+      font-family: Arial, sans-serif;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-jp    { color: var(--tag-jp-color);    background: var(--tag-jp-bg); }
+    .tag-wine  { color: var(--tag-wine-color);  background: var(--tag-wine-bg); }
+    .tag-umami { color: var(--tag-umami-color); background: var(--tag-umami-bg); }
+
+    /* Card title */
+    #card-title-area {
+      padding: 12px 20px 0;
+    }
+
+    #entry-name {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 28px;
+      font-weight: normal;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    #entry-alt {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--ink-light);
+      margin-top: 2px;
+      min-height: 20px;
+    }
+
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 12px 20px 0;
+    }
+
+    /* Tabs bar */
+    #tabs-bar {
+      display: flex;
+      padding: 0 16px;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 9px 14px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: var(--ink-light);
+      cursor: pointer;
+      margin-bottom: -1px;
+      transition: color 0.15s, border-color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Tab content area */
+    #tab-content {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 20px;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Descripción tab */
+    .desc-text {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    /* Receta tab */
+    .recipe-intro {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-light);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .ingredients-label,
+    .steps-label {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 8px;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: var(--accent);
+      background: rgba(139,69,19,0.06);
+      border: 1px solid rgba(196,119,58,0.4);
+      padding: 4px 12px;
+      border-radius: 100px;
+      line-height: 1.4;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .step-text {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .tip-block {
+      border-left: 3px solid var(--gold);
+      padding: 10px 14px;
+      background: rgba(212,168,83,0.09);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .tip-label {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .tip-text {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-light);
+    }
+
+    /* Tipos tab */
+    .types-intro {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-light);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .types-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .type-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .type-name {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .type-desc {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* Card footer */
+    #card-footer {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--paper);
+    }
+
+    #footer-origin {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: var(--ink-light);
+      letter-spacing: 0.04em;
+    }
+
+    #footer-emoji {
+      font-size: 20px;
+    }
+
+    /* ───── NAV BOTTOM ───── */
+    #nav-bottom {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      padding-bottom: var(--safe-bottom);
+      height: calc(var(--nav-h) + var(--safe-bottom));
+      background: var(--cream);
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-arrow {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--ink-light);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+    }
+
+    .nav-arrow:active { background: var(--paper); }
+    .nav-arrow:disabled { opacity: 0.25; }
+
+    #dots-container {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex: 1;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: all 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.35);
+    }
+
+    .dot.near { background: var(--ink-light); opacity: 0.6; }
+    .dot.far { background: var(--border); transform: scale(0.75); }
+
+    /* ───── ÍNDICE VIEW ───── */
+    #indice-view {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #search-wrap {
+      padding: 12px 16px 8px;
+      background: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #search-input {
+      width: 100%;
+      padding: 10px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      background: var(--paper);
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    #search-input:focus {
+      border-color: var(--accent-light);
+    }
+
+    #search-input::placeholder {
+      color: var(--ink-light);
+      opacity: 0.6;
+    }
+
+    #entries-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 12px 16px;
+      padding-bottom: calc(16px + var(--safe-bottom));
+    }
+
+    .index-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px 12px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.1s, box-shadow 0.1s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .index-card:active {
+      transform: scale(0.97);
+      box-shadow: 0 1px 8px var(--shadow);
+    }
+
+    .index-emoji {
+      font-size: 26px;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .index-name {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .index-tag {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 100px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .index-badges {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .badge {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      color: var(--ink-light);
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+
+    /* ───── PULL-TO-REFRESH ───── */
+    #ptr-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 52px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: var(--ink-light);
+      gap: 8px;
+      transform: translateY(-52px);
+      transition: transform 0.2s ease;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    #ptr-indicator.visible { transform: translateY(0); }
+
+    .ptr-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ───── ANIMATIONS ───── */
+    @keyframes slideInFromRight {
+      from { transform: translateX(48px); opacity: 0; }
+      to   { transform: translateX(0);    opacity: 1; }
+    }
+
+    @keyframes slideInFromLeft {
+      from { transform: translateX(-48px); opacity: 0; }
+      to   { transform: translateX(0);     opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .anim-slide-right { animation: slideInFromRight 0.18s ease forwards; }
+    .anim-slide-left  { animation: slideInFromLeft  0.18s ease forwards; }
+    .anim-fade-in     { animation: fadeIn 0.22s ease forwards; }
+
+    /* ───── TOAST ───── */
+    #toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      padding: 8px 18px;
+      border-radius: 100px;
+      opacity: 0;
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 200;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<div id="header">
+  <div id="view-toggle">
+    <button class="toggle-btn active" id="btn-carta" onclick="switchView('carta')">Carta</button>
+    <button class="toggle-btn" id="btn-indice" onclick="switchView('indice')">Índice</button>
+  </div>
+  <h1 id="header-title">Biblioteca</h1>
+  <div id="count-pill">—</div>
+</div>
+
+<!-- CARTA VIEW -->
+<div id="carta-view" class="view active">
+  <div id="ptr-indicator">
+    <div class="ptr-spinner"></div>
+    Actualizando…
+  </div>
+  <div id="card-area">
+    <div id="card-stack">
+      <div class="stack-page stack-page-2"></div>
+      <div class="stack-page stack-page-1"></div>
+      <div id="card">
+        <div id="card-top">
+          <span id="entry-num">N.º 001</span>
+          <span id="entry-tag" class="entry-tag tag-jp">Japonés</span>
+        </div>
+        <div id="card-title-area">
+          <h2 id="entry-name"></h2>
+          <p id="entry-alt"></p>
+        </div>
+        <div class="gold-divider"></div>
+        <div id="tabs-bar"></div>
+        <div id="tab-content"></div>
+        <div id="card-footer">
+          <span id="footer-origin"></span>
+          <span id="footer-emoji"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ÍNDICE VIEW -->
+<div id="indice-view" class="view">
+  <div id="search-wrap">
+    <input type="search" id="search-input" placeholder="Buscar entrada…" oninput="renderIndex()">
+  </div>
+  <div id="entries-grid"></div>
+</div>
+
+<!-- NAV BOTTOM -->
+<nav id="nav-bottom">
+  <button class="nav-arrow" id="btn-prev" onclick="prevEntry()" aria-label="Anterior">&#8592;</button>
+  <div id="dots-container"></div>
+  <button class="nav-arrow" id="btn-next" onclick="nextEntry()" aria-label="Siguiente">&#8594;</button>
+</nav>
+
+<div id="toast"></div>
+
+<script>
+  // ─── State ───────────────────────────────────────────────────
+  let entries = [];
+  let current = 0;
+  let activeTab = 'descripcion';
+  let activeView = 'carta';
+  let isAnimating = false;
+
+  // ─── DOM refs ────────────────────────────────────────────────
+  const card        = document.getElementById('card');
+  const tabContent  = document.getElementById('tab-content');
+  const tabsBar     = document.getElementById('tabs-bar');
+  const entryNum    = document.getElementById('entry-num');
+  const entryTag    = document.getElementById('entry-tag');
+  const entryName   = document.getElementById('entry-name');
+  const entryAlt    = document.getElementById('entry-alt');
+  const footerOrigin = document.getElementById('footer-origin');
+  const footerEmoji  = document.getElementById('footer-emoji');
+  const dotsContainer = document.getElementById('dots-container');
+  const countPill   = document.getElementById('count-pill');
+  const btnPrev     = document.getElementById('btn-prev');
+  const btnNext     = document.getElementById('btn-next');
+  const ptrIndicator = document.getElementById('ptr-indicator');
+  const searchInput = document.getElementById('search-input');
+
+  // ─── Data loading ─────────────────────────────────────────────
+  async function loadData(showToast) {
+    try {
+      const res = await fetch('./data.json?_=' + Date.now());
+      if (!res.ok) throw new Error('fetch error');
+      const json = await res.json();
+      entries = json.entries;
+      renderAll();
+      if (showToast) toast('Datos actualizados');
+    } catch (e) {
+      try {
+        const res = await fetch('./data.json');
+        const json = await res.json();
+        entries = json.entries;
+        renderAll();
+      } catch (e2) {
+        toast('Sin conexión — cargando desde caché');
+      }
+    }
+  }
+
+  // ─── Render ───────────────────────────────────────────────────
+  function renderAll() {
+    countPill.textContent = entries.length;
+    renderCard();
+    renderDots();
+    renderIndex();
+  }
+
+  function getAvailableTabs(entry) {
+    const t = [];
+    if (entry.description) t.push('descripcion');
+    if (entry.recipe)      t.push('receta');
+    if (entry.types)       t.push('tipos');
+    return t;
+  }
+
+  function renderCard() {
+    const entry = entries[current];
+    if (!entry) return;
+
+    entryNum.textContent = 'N.º ' + String(current + 1).padStart(3, '0');
+
+    entryTag.textContent = entry.tagLabel;
+    entryTag.className = 'entry-tag tag-' + entry.tag;
+
+    entryName.textContent = entry.name;
+    entryAlt.textContent  = entry.alt || '';
+
+    footerOrigin.textContent = entry.origin;
+    footerEmoji.textContent  = entry.emoji;
+
+    const tabs = getAvailableTabs(entry);
+    if (!tabs.includes(activeTab)) activeTab = tabs[0];
+
+    renderTabsBar(tabs);
+    renderTabContent(entry);
+
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === entries.length - 1;
+  }
+
+  function renderTabsBar(tabs) {
+    const labels = { descripcion: 'Descripción', receta: 'Receta', tipos: 'Tipos' };
+    tabsBar.innerHTML = '';
+    tabs.forEach(t => {
+      const btn = document.createElement('button');
+      btn.className = 'tab-btn' + (t === activeTab ? ' active' : '');
+      btn.textContent = labels[t];
+      btn.setAttribute('data-tab', t);
+      btn.addEventListener('click', () => switchTab(t));
+      tabsBar.appendChild(btn);
+    });
+  }
+
+  function renderTabContent(entry) {
+    if (activeTab === 'descripcion') {
+      tabContent.innerHTML = `<p class="desc-text">${escHtml(entry.description)}</p>`;
+    } else if (activeTab === 'receta' && entry.recipe) {
+      const r = entry.recipe;
+      tabContent.innerHTML = `
+        <p class="recipe-intro">${escHtml(r.intro)}</p>
+        <p class="ingredients-label">Ingredientes</p>
+        <div class="chips-wrap">${r.ingredients.map(i => `<span class="chip">${escHtml(i)}</span>`).join('')}</div>
+        <p class="steps-label">Preparación</p>
+        <ol class="steps-list">${r.steps.map((s, i) =>
+          `<li class="step-item"><span class="step-num">${i+1}</span><span class="step-text">${escHtml(s)}</span></li>`
+        ).join('')}</ol>
+        <div class="tip-block">
+          <p class="tip-label">Tip</p>
+          <p class="tip-text">${escHtml(r.tip)}</p>
+        </div>`;
+    } else if (activeTab === 'tipos' && entry.types) {
+      const ty = entry.types;
+      tabContent.innerHTML = `
+        <p class="types-intro">${escHtml(ty.intro)}</p>
+        <div class="types-list">${ty.list.map(item =>
+          `<div class="type-card"><p class="type-name">${escHtml(item.name)}</p><p class="type-desc">${escHtml(item.desc)}</p></div>`
+        ).join('')}</div>`;
+    }
+    tabContent.scrollTop = 0;
+  }
+
+  function switchTab(tab) {
+    if (tab === activeTab) return;
+    activeTab = tab;
+    tabContent.style.opacity = '0';
+    setTimeout(() => {
+      renderTabContent(entries[current]);
+      renderTabsBar(getAvailableTabs(entries[current]));
+      tabContent.style.opacity = '1';
+    }, 120);
+  }
+
+  // ─── Navigation ───────────────────────────────────────────────
+  function goTo(idx, dir) {
+    if (isAnimating || idx < 0 || idx >= entries.length) return;
+    isAnimating = true;
+
+    const animClass = dir === 'next' ? 'anim-slide-left' : 'anim-slide-right';
+
+    card.style.opacity = '0';
+    card.style.transform = dir === 'next' ? 'translateX(-32px)' : 'translateX(32px)';
+
+    setTimeout(() => {
+      current = idx;
+      const tabs = getAvailableTabs(entries[current]);
+      if (!tabs.includes(activeTab)) activeTab = tabs[0];
+      renderCard();
+      renderDots();
+      card.style.transition = 'none';
+      card.style.opacity = '0';
+      card.style.transform = dir === 'next' ? 'translateX(32px)' : 'translateX(-32px)';
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          card.style.transition = 'transform 0.18s ease, opacity 0.18s ease';
+          card.style.transform = 'translateX(0)';
+          card.style.opacity = '1';
+          setTimeout(() => {
+            card.style.transition = '';
+            isAnimating = false;
+          }, 200);
+        });
+      });
+    }, 120);
+  }
+
+  function nextEntry() { goTo(current + 1, 'next'); }
+  function prevEntry() { goTo(current - 1, 'prev'); }
+
+  // ─── Dots ─────────────────────────────────────────────────────
+  function renderDots() {
+    dotsContainer.innerHTML = '';
+    const total = entries.length;
+    const MAX_VISIBLE = 15;
+
+    if (total <= MAX_VISIBLE) {
+      entries.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (i === current ? ' active' : '');
+        dot.setAttribute('aria-label', `Entrada ${i + 1}`);
+        dot.addEventListener('click', () => goTo(i, i > current ? 'next' : 'prev'));
+        dotsContainer.appendChild(dot);
+      });
+    } else {
+      // Sliding window of 5 dots
+      const SHOW = 5;
+      let start = Math.max(0, Math.min(current - Math.floor(SHOW / 2), total - SHOW));
+      for (let i = start; i < start + SHOW; i++) {
+        const dot = document.createElement('button');
+        const dist = Math.abs(i - current);
+        dot.className = 'dot' + (i === current ? ' active' : dist === 1 ? ' near' : ' far');
+        dot.addEventListener('click', () => goTo(i, i > current ? 'next' : 'prev'));
+        dotsContainer.appendChild(dot);
+      }
+    }
+  }
+
+  // ─── Index ────────────────────────────────────────────────────
+  function renderIndex() {
+    const grid = document.getElementById('entries-grid');
+    const q = (searchInput.value || '').toLowerCase().trim();
+    const filtered = q ? entries.filter(e => e.name.toLowerCase().includes(q)) : entries;
+
+    grid.innerHTML = '';
+    filtered.forEach(entry => {
+      const cell = document.createElement('div');
+      cell.className = 'index-card';
+      const badges = [
+        entry.recipe ? '<span class="badge">Receta</span>' : '',
+        entry.types  ? '<span class="badge">Tipos</span>'  : ''
+      ].join('');
+      cell.innerHTML = `
+        <span class="index-emoji">${entry.emoji}</span>
+        <p class="index-name">${escHtml(entry.name)}</p>
+        <span class="index-tag tag-${entry.tag}">${escHtml(entry.tagLabel)}</span>
+        <div class="index-badges">${badges}</div>`;
+      cell.addEventListener('click', () => {
+        current = entries.indexOf(entry);
+        const tabs = getAvailableTabs(entries[current]);
+        activeTab = tabs[0];
+        switchView('carta', true);
+      });
+      grid.appendChild(cell);
+    });
+  }
+
+  // ─── View switch ──────────────────────────────────────────────
+  function switchView(view, fromIndex) {
+    activeView = view;
+    const cartaView  = document.getElementById('carta-view');
+    const indiceView = document.getElementById('indice-view');
+    const navBottom  = document.getElementById('nav-bottom');
+    const btnCarta   = document.getElementById('btn-carta');
+    const btnIndice  = document.getElementById('btn-indice');
+
+    if (view === 'carta') {
+      cartaView.classList.add('active');
+      indiceView.classList.remove('active');
+      navBottom.style.display = '';
+      btnCarta.classList.add('active');
+      btnIndice.classList.remove('active');
+      if (fromIndex) {
+        renderCard();
+        renderDots();
+        card.classList.add('anim-fade-in');
+        setTimeout(() => card.classList.remove('anim-fade-in'), 300);
+      }
+    } else {
+      indiceView.classList.add('active');
+      cartaView.classList.remove('active');
+      navBottom.style.display = 'none';
+      btnIndice.classList.add('active');
+      btnCarta.classList.remove('active');
+      renderIndex();
+      searchInput.value = '';
+      renderIndex();
+    }
+  }
+
+  // ─── Swipe detection ──────────────────────────────────────────
+  let tStartX = 0, tStartY = 0, tStartTime = 0;
+
+  card.addEventListener('touchstart', e => {
+    tStartX    = e.touches[0].clientX;
+    tStartY    = e.touches[0].clientY;
+    tStartTime = Date.now();
+  }, { passive: true });
+
+  card.addEventListener('touchend', e => {
+    if (isAnimating) return;
+    const dx = e.changedTouches[0].clientX - tStartX;
+    const dy = e.changedTouches[0].clientY - tStartY;
+    const dt = Date.now() - tStartTime;
+    if (dt < 400 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      dx < 0 ? nextEntry() : prevEntry();
+    }
+  }, { passive: true });
+
+  // ─── Pull-to-refresh ──────────────────────────────────────────
+  let ptrStartY = 0;
+  let ptrActive = false;
+  let ptrTriggered = false;
+
+  document.getElementById('card-area').addEventListener('touchstart', e => {
+    if (tabContent.scrollTop === 0) {
+      ptrStartY = e.touches[0].clientY;
+      ptrActive = true;
+      ptrTriggered = false;
+    }
+  }, { passive: true });
+
+  document.getElementById('card-area').addEventListener('touchmove', e => {
+    if (!ptrActive) return;
+    const dy = e.touches[0].clientY - ptrStartY;
+    if (dy > 70 && !ptrTriggered) {
+      ptrTriggered = true;
+      ptrIndicator.classList.add('visible');
+    }
+  }, { passive: true });
+
+  document.getElementById('card-area').addEventListener('touchend', () => {
+    if (ptrTriggered) {
+      loadData(true).finally(() => {
+        setTimeout(() => ptrIndicator.classList.remove('visible'), 600);
+      });
+    }
+    ptrActive = false;
+    ptrTriggered = false;
+  }, { passive: true });
+
+  // ─── Toast ────────────────────────────────────────────────────
+  let toastTimer;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  // ─── Utils ────────────────────────────────────────────────────
+  function escHtml(str) {
+    if (!str) return '';
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ─── Apple Touch Icon (generado con canvas) ───────────────────
+  function injectAppleTouchIcon() {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 180; c.height = 180;
+      const ctx = c.getContext('2d');
+
+      // Rounded rect background
+      const r = 30;
+      ctx.fillStyle = '#8b4513';
+      ctx.beginPath();
+      ctx.moveTo(r, 0); ctx.lineTo(180 - r, 0);
+      ctx.arcTo(180, 0, 180, r, r);
+      ctx.lineTo(180, 180 - r);
+      ctx.arcTo(180, 180, 180 - r, 180, r);
+      ctx.lineTo(r, 180);
+      ctx.arcTo(0, 180, 0, 180 - r, r);
+      ctx.lineTo(0, r);
+      ctx.arcTo(0, 0, r, 0, r);
+      ctx.closePath();
+      ctx.fill();
+
+      // Book pages
+      ctx.fillStyle = '#faf6f0';
+      ctx.fillRect(52, 40, 76, 100);
+
+      // Spine
+      ctx.fillStyle = '#d4a853';
+      ctx.fillRect(52, 40, 4, 100);
+
+      // Lines on page
+      ctx.fillStyle = 'rgba(44,36,22,0.18)';
+      for (let y = 60; y < 128; y += 13) {
+        ctx.fillRect(64, y, 54, 2);
+      }
+      ctx.fillRect(64, 128, 32, 2);
+
+      const link = document.createElement('link');
+      link.rel  = 'apple-touch-icon';
+      link.href = c.toDataURL('image/png');
+      document.head.appendChild(link);
+    } catch (e) { /* non-critical */ }
+  }
+
+  // ─── Service Worker ───────────────────────────────────────────
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  // ─── Boot ─────────────────────────────────────────────────────
+  injectAppleTouchIcon();
+  loadData(false);
+</script>
+</body>
+</html>
